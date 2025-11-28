@@ -1,0 +1,275 @@
+/* Imports & Reset */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap');
+
+html { scroll-behavior: smooth; }
+
+/* Base Styles */
+body {
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at 20% 20%, #eaf2f6, #e0f4f4, #bae2ec);
+  color: #000000;
+  line-height: 1.6;
+  margin: 0;
+  padding: 20px;
+}
+
+/* Hero Section */
+.hero-wrapper {
+  display: flex;
+  justify-content: center;
+  padding-top: 18px;
+  padding-bottom: 28px;
+}
+
+.hero,
+#accueil.hero {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.hero h1, .hero p,
+#accueil.hero h1, #accueil.hero p {
+  margin: 0;
+}
+
+.hero-card {
+  width: min(1000px, 96%);
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 36px 44px;
+  box-shadow: 0 30px 60px rgba(12, 35, 62, 0.08);
+  text-align: center;
+}
+
+.hero-card h1 {
+  font-size: 34px;
+  margin: 0 0 12px;
+  color: #0b2540;
+}
+
+.hero-sub {
+  margin: 0 0 22px;
+  color: #6b7b86;
+}
+
+.hero-box {
+  max-width: 780px;
+  margin: 18px auto 0;
+  background: linear-gradient(180deg, rgba(233,246,252,0.9), rgba(216,239,247,0.9));
+  border-radius: 8px;
+  padding: 20px 24px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.03);
+}
+
+.hero-box h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: #0b2540;
+}
+
+.hero-box p { 
+  color: #556a76; 
+  margin: 0 0 14px; 
+}
+
+/* Specific styling for .btn inside hero if needed, 
+   otherwise handled by general button styles below */
+.hero-box .btn {
+  background: #4a5568;
+  color: white;
+  border-radius: 6px;
+  padding: 8px 14px;
+  display: inline-block;
+  box-shadow: 0 6px 12px rgba(62,80,96,0.08);
+}
+
+/* Cards & Components */
+.card {
+  background: rgba(84, 187, 224, 0.502);
+  border-radius: 16px;
+  padding: 24px;
+  transition: transform .25s ease, box-shadow .25s ease;
+  box-shadow: 0 0 10px rgba(165, 234, 213, 0.1);
+  text-align: center;
+}
+
+.card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 18px rgba(120, 200, 255, 0.6);
+}
+
+.super-card {
+  background: rgba(25, 35, 70, 0.6);
+  border: 1px solid rgba(100, 150, 255, 0.2);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  font-weight: 600;
+  color: #c6dcff;
+  box-shadow: 0 0 10px rgba(60, 100, 255, 0.2);
+}
+
+.points {
+  background: rgba(25, 35, 70, 0.6);
+  border: 1px solid rgba(100, 150, 255, 0.2);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+/* Grids Layout */
+.grid-C {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-radius: 5px;
+  gap: 1.5rem;
+}
+
+#Casier .grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.grid-P {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-radius: 5px;
+  gap: 1.5em;
+}
+
+.grid-P > .super-card {
+  grid-column: 1 / -1;
+}
+
+/* Numbered Circles Styling */
+.grid-P .card {
+  text-align: center;
+  padding: 15px;
+  transition: background-color .3s ease, transform .3s ease;
+}
+
+.grid-P .card:hover {
+  background-color: #f9f9f9;
+  border-radius: 8px;
+}
+
+.grid-P .card h3 {
+  width: 50px;
+  height: 50px;
+  background-color: #4a5568;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 0 auto 12px;
+  transition: background-color .3s ease, transform .4s ease;
+}
+
+.grid-P .card:hover h3 {
+  background-color: #2c3e50;
+  transform: rotate(360deg);
+}
+
+.grid-P .card p {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Tags Wrapper */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.625rem;
+  justify-content: center;
+}
+
+/* Buttons & Links Styling 
+   Applies button look to <button>, <a>, .btn, .tag
+*/
+button, .tags button, a, a.btn, a.tag {
+  background: #4a5568;
+  color: #ffffff;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 5px 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none; /* Removes underline from links */
+  display: inline-block;
+  transition: background-color .25s ease, transform .15s ease, box-shadow .15s ease;
+}
+
+/* Hover States */
+button:hover, .tags button:hover, .tag:hover, a:hover, a.btn:hover {
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  color: #0b2540;
+  transform: scale(1.02);
+  box-shadow: 0 0 18px rgba(120, 200, 255, 0.18);
+}
+
+/* Focus States */
+button:focus, .tags button:focus, .tag:focus, a:focus, a.btn:focus {
+  outline: 3px solid rgba(51, 201, 242, 0.25);
+  outline-offset: 2px;
+}
+
+/* Responsive Design (Mobile/Tablet) */
+@media (max-width: 768px) {
+  
+  /* Stack grids to single column */
+  .grid-C,
+  .grid-P,
+  #Casier .grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  body {
+    padding: 10px; 
+  }
+
+  .hero-card {
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hero-card h1 {
+    font-size: 26px;
+  }
+  
+  .hero-sub {
+    font-size: 14px;
+  }
+
+  .hero-box {
+    padding: 15px;
+  }
+
+  .grid-P .card h3 {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+  
+  /* Make buttons full width on mobile for better usability */
+  button, .tags button, a.btn, a {
+    padding: 8px 12px;
+    width: 100%;
+    display: block;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  
+  /* Exception: Keep tags inline/small */
+  .tags button, .tags a.tag {
+      width: auto;
+      display: inline-block;
+  }
+}
